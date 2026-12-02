@@ -7,7 +7,7 @@ import {
   ListToolsRequestSchema,
   McpError,
 } from "@modelcontextprotocol/sdk/types.js";
-import axios, { AxiosInstance, AxiosError } from "axios";
+import axios, { AxiosInstance } from "axios";
 import winston from "winston";
 import os from "os";
 import path from "path";
@@ -326,7 +326,7 @@ interface BitbucketConfig {
 
 // Normalize Bitbucket configuration for backward compatibility and DX
 function normalizeBitbucketConfig(rawConfig: BitbucketConfig): BitbucketConfig {
-  let normalizedConfig = { ...rawConfig };
+  const normalizedConfig = { ...rawConfig };
   try {
     const parsed = new URL(rawConfig.baseUrl);
     const host = parsed.hostname.toLowerCase();
@@ -2748,7 +2748,7 @@ class BitbucketServer {
         pull_request_id,
       });
 
-      const response = await this.api.delete(
+      await this.api.delete(
         `/repositories/${workspace}/${repo_slug}/pullrequests/${pull_request_id}/approve`
       );
 
@@ -4055,7 +4055,7 @@ class BitbucketServer {
         pipeline_uuid,
       });
 
-      const response = await this.api.post(
+      await this.api.post(
         `/repositories/${workspace}/${repo_slug}/pipelines/${pipeline_uuid}/stop`
       );
 
